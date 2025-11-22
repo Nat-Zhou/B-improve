@@ -1,0 +1,3616 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="发现Bilibili优质UP主的专业平台，打破信息茧房，全面了解各分区优质内容创作者。支持AI智能推荐、社区讨论、个性化收藏等功能。">
+    <meta name="keywords" content="Bilibili,UP主,内容创作者,视频推荐,AI推荐,社区讨论">
+    <meta name="author" content="Bilibili优质UP主发现平台">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Bilibili优质UP主发现平台">
+    <meta property="og:description" content="发现Bilibili优质UP主的专业平台，打破信息茧房，全面了解各分区优质内容创作者">
+    <meta property="og:site_name" content="Bilibili优质UP主发现平台">
+    
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Bilibili优质UP主发现平台">
+    <meta name="twitter:description" content="发现Bilibili优质UP主的专业平台，打破信息茧房，全面了解各分区优质内容创作者">
+    
+    <!-- 主题色 -->
+    <meta name="theme-color" content="#FB7299">
+    
+    <title>Bilibili优质UP主发现平台 - 发现优质内容创作者</title>
+    <style>
+        :root {
+            --bili-pink: #FB7299;
+            --bili-pink-light: #FF9DB5;
+            --bili-pink-dark: #E05A7F;
+            --bili-blue: #00A1D6;
+            --bili-blue-light: #4FC3F7;
+            --bili-blue-dark: #0288D1;
+            --bili-green: #00B894;
+            --bg-color: #FFF5F7;
+            --card-bg: #FFFFFF;
+            --text-primary: #222222;
+            --text-secondary: #666666;
+            --border-color: #FFE4E9;
+            --shadow-light: rgba(251, 114, 153, 0.1);
+            --shadow-medium: rgba(251, 114, 153, 0.2);
+            --shadow-heavy: rgba(251, 114, 153, 0.3);
+            --ai-color: #00A1D6;
+            --ai-color-light: #4FC3F7;
+            --community-color: #00A1D6;
+            --community-color-light: #4FC3F7;
+            --transition-fast: 0.2s ease;
+            --transition-normal: 0.3s ease;
+            --transition-slow: 0.5s ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+        }
+        
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--bili-pink) 0%, var(--bili-pink-light) 100%);
+            box-shadow: 0 4px 20px var(--shadow-heavy);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            transition: var(--transition-normal);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            font-weight: bold;
+            font-size: 20px;
+            color: white;
+            transition: var(--transition-fast);
+        }
+        
+        .logo:hover {
+            transform: translateY(-2px);
+        }
+        
+        .logo-icon {
+            width: 30px;
+            height: 30px;
+            background-color: white;
+            border-radius: 6px;
+            margin-right: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--bili-pink);
+            font-weight: bold;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            transition: var(--transition-normal);
+        }
+        
+        .logo:hover .logo-icon {
+            transform: rotate(10deg);
+        }
+        
+        .nav-tabs {
+            display: flex;
+            flex-grow: 1;
+            justify-content: center;
+        }
+        
+        .nav-tab {
+            padding: 10px 20px;
+            margin: 0 10px;
+            color: rgba(255,255,255,0.8);
+            cursor: pointer;
+            border-radius: 20px;
+            transition: all 0.3s;
+            font-weight: bold;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .nav-tab::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: var(--transition-slow);
+        }
+        
+        .nav-tab:hover::before {
+            left: 100%;
+        }
+        
+        .nav-tab.active {
+            background-color: rgba(255,255,255,0.2);
+            color: white;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        
+        .nav-tab:hover {
+            color: white;
+            transform: translateY(-2px);
+        }
+        
+        .search-container {
+            max-width: 300px;
+            position: relative;
+        }
+        
+        .search-box {
+            width: 100%;
+            position: relative;
+        }
+        
+        .search-box input {
+            width: 100%;
+            padding: 12px 45px 12px 15px;
+            border: 1px solid rgba(255,255,255,0.3);
+            border-radius: 20px;
+            outline: none;
+            transition: all 0.3s;
+            background-color: rgba(255,255,255,0.2);
+            color: white;
+            font-size: 14px;
+        }
+        
+        .search-box::after {
+            content: '🔍';
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: rgba(255,255,255,0.7);
+            pointer-events: none;
+        }
+        
+        /* 屏幕阅读器专用样式 */
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border-width: 0;
+        }
+        
+        .search-box input::placeholder {
+            color: rgba(255,255,255,0.7);
+        }
+        
+        .search-box input:focus {
+            border-color: white;
+            background-color: rgba(255,255,255,0.3);
+            box-shadow: 0 0 0 3px rgba(255,255,255,0.2);
+        }
+        
+        .search-suggestions {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+            margin-top: 8px;
+            overflow: hidden;
+            z-index: 100;
+            display: none;
+        }
+        
+        .search-suggestions.active {
+            display: block;
+        }
+        
+        .search-suggestions-header {
+            padding: 12px 15px;
+            font-size: 14px;
+            font-weight: bold;
+            color: var(--text-secondary);
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .search-suggestion-item {
+            padding: 12px 15px;
+            cursor: pointer;
+            transition: var(--transition-fast);
+            display: flex;
+            align-items: center;
+        }
+        
+        .search-suggestion-item:hover {
+            background-color: rgba(251, 114, 153, 0.05);
+        }
+        
+        .search-suggestion-item::before {
+            content: '🔍';
+            margin-right: 8px;
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+        
+        .search-history {
+            padding: 12px 15px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        
+        .search-history-item {
+            background-color: rgba(251, 114, 153, 0.1);
+            color: var(--bili-pink);
+            padding: 6px 12px;
+            border-radius: 16px;
+            font-size: 12px;
+            cursor: pointer;
+            transition: var(--transition-fast);
+        }
+        
+        .search-history-item:hover {
+            background-color: rgba(251, 114, 153, 0.2);
+        }
+        
+        .user-actions a {
+            margin-left: 15px;
+            color: rgba(255,255,255,0.9);
+            text-decoration: none;
+            transition: all 0.3s;
+            padding: 8px 12px;
+            border-radius: 6px;
+        }
+        
+        .user-actions a:hover {
+            color: white;
+            background-color: rgba(255,255,255,0.1);
+            transform: translateY(-2px);
+        }
+        
+        .main-title {
+            text-align: center;
+            margin: 40px 0 20px;
+            font-size: 32px;
+            color: var(--bili-pink-dark);
+            text-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            position: relative;
+            display: inline-block;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .main-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 25%;
+            width: 50%;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--bili-pink), transparent);
+            border-radius: 3px;
+        }
+        
+        .subtitle {
+            text-align: center;
+            color: var(--text-secondary);
+            margin-bottom: 40px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            font-size: 16px;
+            line-height: 1.7;
+        }
+        
+        .ai-section {
+            margin-bottom: 40px;
+        }
+        
+        .section-title {
+            font-size: 22px;
+            margin-bottom: 20px;
+            color: var(--bili-blue-dark);
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+        }
+        
+        .section-title::before {
+            content: "✨";
+            margin-right: 8px;
+            font-size: 24px;
+        }
+        
+        .section-title.community::before {
+            content: "💬";
+            color: var(--community-color);
+        }
+        
+        .ai-categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+        
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 20px;
+            margin-bottom: 60px;
+        }
+        
+        .category-card {
+            background-color: var(--card-bg);
+            border-radius: 16px;
+            padding: 20px 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 12px var(--shadow-light);
+            border: 1px solid var(--border-color);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .category-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--bili-pink), var(--bili-pink-light));
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: var(--transition-normal);
+        }
+        
+        .category-card:hover::before {
+            transform: scaleX(1);
+        }
+        
+        .category-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 25px var(--shadow-medium);
+        }
+        
+        .category-card.ai-recommend {
+            background: linear-gradient(135deg, var(--ai-color) 0%, var(--ai-color-light) 100%);
+            border: 2px solid var(--ai-color);
+            padding: 25px 15px;
+            box-shadow: 0 8px 20px rgba(0, 161, 214, 0.2);
+        }
+        
+        .category-card.ai-recommend:hover {
+            box-shadow: 0 12px 30px rgba(0, 161, 214, 0.3);
+        }
+        
+        .category-card.ai-recommend .category-icon {
+            width: 80px;
+            height: 80px;
+            font-size: 32px;
+            background: white;
+            border: 2px solid var(--ai-color);
+            color: var(--ai-color);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        
+        .category-card.ai-recommend .category-name {
+            color: white;
+            font-size: 18px;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+        
+        .category-card.ai-recommend .category-desc {
+            color: rgba(255,255,255,0.9);
+            font-size: 14px;
+            margin-top: 5px;
+        }
+        
+        .category-card.community {
+            background: linear-gradient(135deg, var(--community-color) 0%, var(--community-color-light) 100%);
+            border: 2px solid var(--community-color);
+            padding: 25px 15px;
+            box-shadow: 0 8px 20px rgba(0, 161, 214, 0.2);
+        }
+        
+        .category-card.community:hover {
+            box-shadow: 0 12px 30px rgba(0, 161, 214, 0.3);
+        }
+        
+        .category-card.community .category-icon {
+            width: 80px;
+            height: 80px;
+            font-size: 32px;
+            background: rgba(255,255,255,0.2);
+            border: 2px solid white;
+        }
+        
+        .category-card.community .category-name {
+            color: white;
+            font-size: 18px;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+        
+        .category-card.community .category-desc {
+            color: rgba(255,255,255,0.9);
+            font-size: 14px;
+            margin-top: 5px;
+        }
+        
+        .category-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, var(--bili-pink) 0%, var(--bili-pink-light) 100%);
+            border-radius: 50%;
+            margin: 0 auto 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 26px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            transition: var(--transition-normal);
+        }
+        
+        .category-card:hover .category-icon {
+            transform: scale(1.1);
+        }
+        
+        .category-name {
+            font-weight: bold;
+            color: var(--bili-pink-dark);
+            font-size: 16px;
+            transition: var(--transition-fast);
+        }
+        
+        .category-card:hover .category-name {
+            color: var(--bili-pink);
+        }
+        
+        .page-section {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .page-section.active {
+            display: block;
+        }
+        
+        .breadcrumb {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        
+        .breadcrumb-item {
+            display: flex;
+            align-items: center;
+            color: var(--bili-pink);
+            cursor: pointer;
+            transition: var(--transition-fast);
+            font-weight: bold;
+        }
+        
+        .breadcrumb-item:hover {
+            color: var(--bili-pink-dark);
+            text-decoration: underline;
+        }
+        
+        .breadcrumb-separator {
+            margin: 0 8px;
+            color: var(--text-secondary);
+        }
+        
+        .breadcrumb-item.current {
+            color: var(--text-secondary);
+            cursor: default;
+        }
+        
+        .breadcrumb-item.current:hover {
+            text-decoration: none;
+        }
+        
+        .category-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: linear-gradient(135deg, rgba(251, 114, 153, 0.05) 0%, rgba(255, 157, 181, 0.05) 100%);
+            border-radius: 16px;
+            box-shadow: 0 4px 12px var(--shadow-light);
+        }
+        
+        .category-title {
+            font-size: 26px;
+            margin-left: 15px;
+            color: var(--bili-pink-dark);
+            text-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+        
+        .tabs {
+            display: flex;
+            border-bottom: 1px solid var(--border-color);
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            background-color: white;
+            border-radius: 12px 12px 0 0;
+            padding: 0 10px;
+            box-shadow: 0 4px 12px var(--shadow-light);
+        }
+        
+        .tab {
+            padding: 15px 20px;
+            cursor: pointer;
+            position: relative;
+            transition: all 0.3s;
+            font-weight: bold;
+            color: var(--text-secondary);
+        }
+        
+        .tab:hover {
+            color: var(--bili-pink);
+            background-color: rgba(251, 114, 153, 0.05);
+        }
+        
+        .tab.active {
+            color: var(--bili-pink);
+            font-weight: bold;
+        }
+        
+        .tab.active::after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background-color: var(--bili-pink);
+            border-radius: 3px 3px 0 0;
+        }
+        
+        .year-tabs {
+            display: flex;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .year-tab {
+            padding: 10px 18px;
+            cursor: pointer;
+            border-radius: 20px;
+            background-color: #FFF0F3;
+            color: var(--bili-pink);
+            transition: all 0.3s;
+            border: 1px solid var(--border-color);
+            font-weight: bold;
+        }
+        
+        .year-tab:hover {
+            background-color: #FFE4E9;
+            transform: translateY(-2px);
+        }
+        
+        .year-tab.active {
+            background: linear-gradient(135deg, var(--bili-pink) 0%, var(--bili-pink-light) 100%);
+            color: white;
+            box-shadow: 0 4px 12px var(--shadow-medium);
+        }
+        
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        .up-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+        }
+        
+        .up-card {
+            background-color: var(--card-bg);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px var(--shadow-light);
+            transition: all 0.3s;
+            border: 1px solid var(--border-color);
+            position: relative;
+        }
+        
+        .up-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--bili-pink), var(--bili-pink-light));
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: var(--transition-normal);
+        }
+        
+        .up-card:hover::before {
+            transform: scaleX(1);
+        }
+        
+        .up-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 25px var(--shadow-medium);
+        }
+        
+        .up-header {
+            display: flex;
+            padding: 20px;
+            border-bottom: 1px solid var(--border-color);
+            background: linear-gradient(135deg, rgba(251, 114, 153, 0.03) 0%, rgba(255, 157, 181, 0.03) 100%);
+        }
+        
+        .up-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--bili-pink) 0%, var(--bili-pink-light) 100%);
+            margin-right: 15px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 20px;
+            font-weight: bold;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            transition: var(--transition-normal);
+        }
+        
+        .up-card:hover .up-avatar {
+            transform: scale(1.05);
+        }
+        
+        .up-info {
+            flex-grow: 1;
+        }
+        
+        .up-name {
+            font-weight: bold;
+            font-size: 18px;
+            margin-bottom: 5px;
+            color: var(--bili-pink-dark);
+        }
+        
+        .up-fans {
+            color: var(--text-secondary);
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .up-fans::before {
+            content: '👥';
+            margin-right: 5px;
+        }
+        
+        .up-description {
+            padding: 15px 20px;
+            border-bottom: 1px solid var(--border-color);
+            font-size: 14px;
+            line-height: 1.6;
+            background-color: rgba(251, 114, 153, 0.02);
+        }
+        
+        .up-works {
+            padding: 15px 20px;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .works-title {
+            font-weight: bold;
+            margin-bottom: 10px;
+            font-size: 14px;
+            color: var(--bili-pink);
+            display: flex;
+            align-items: center;
+        }
+        
+        .works-title::before {
+            content: '🎬';
+            margin-right: 5px;
+        }
+        
+        .work-item {
+            display: flex;
+            align-items: center;
+            color: var(--bili-blue);
+            text-decoration: none;
+            margin-bottom: 5px;
+            font-size: 14px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            transition: all 0.3s;
+            padding: 4px 0;
+            border-radius: 4px;
+            padding-left: 8px;
+        }
+        
+        .work-item:hover {
+            text-decoration: underline;
+            color: var(--bili-pink);
+            background-color: rgba(251, 114, 153, 0.05);
+        }
+        
+        .work-item-actions {
+            margin-left: auto;
+            display: flex;
+            gap: 5px;
+        }
+        
+        .action-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+            transition: var(--transition-fast);
+            padding: 2px;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .action-btn:hover {
+            background-color: rgba(0, 0, 0, 0.05);
+        }
+        
+        .action-btn.liked {
+            color: var(--bili-pink);
+        }
+        
+        .action-btn.favorited {
+            color: #FFD700;
+        }
+        
+        .up-comments {
+            padding: 15px 20px;
+        }
+        
+        .comments-title {
+            font-weight: bold;
+            margin-bottom: 10px;
+            font-size: 14px;
+            color: var(--bili-pink);
+            display: flex;
+            align-items: center;
+        }
+        
+        .comments-title::before {
+            content: '💬';
+            margin-right: 5px;
+        }
+        
+        .comment-item {
+            background-color: #FFF9FA;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            font-size: 13px;
+            border-left: 3px solid var(--bili-pink-light);
+            transition: var(--transition-fast);
+        }
+        
+        .comment-item:hover {
+            transform: translateX(4px);
+        }
+        
+        .comment-user {
+            color: var(--bili-pink);
+            margin-right: 5px;
+            font-weight: bold;
+        }
+        
+        /* 社区页面样式 - 修改为蓝色主题 */
+        .community-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+        
+        .posts-container {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .post-card {
+            background-color: var(--card-bg);
+            border-radius: 16px;
+            padding: 20px;
+            box-shadow: 0 4px 12px var(--shadow-light);
+            border: 1px solid var(--border-color);
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .post-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--community-color), var(--community-color-light));
+            transform: scaleY(0);
+            transform-origin: top;
+            transition: var(--transition-normal);
+        }
+        
+        .post-card:hover::before {
+            transform: scaleY(1);
+        }
+        
+        .post-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 161, 214, 0.2);
+        }
+        
+        .post-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .post-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--community-color) 0%, var(--community-color-light) 100%);
+            margin-right: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+            transition: var(--transition-normal);
+        }
+        
+        .post-card:hover .post-avatar {
+            transform: rotate(10deg);
+        }
+        
+        .post-user-info {
+            flex-grow: 1;
+        }
+        
+        .post-username {
+            font-weight: bold;
+            font-size: 16px;
+        }
+        
+        .post-time {
+            color: var(--text-secondary);
+            font-size: 12px;
+        }
+        
+        .post-title {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: var(--community-color);
+        }
+        
+        .post-content {
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+        
+        .post-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 15px;
+        }
+        
+        .post-tag {
+            background-color: rgba(0, 161, 214, 0.1);
+            color: var(--community-color);
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            transition: var(--transition-fast);
+        }
+        
+        .post-tag:hover {
+            background-color: rgba(0, 161, 214, 0.2);
+            transform: translateY(-2px);
+        }
+        
+        .post-stats {
+            display: flex;
+            gap: 15px;
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+        
+        .post-stat {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+            padding: 6px 10px;
+            border-radius: 6px;
+        }
+        
+        .post-stat:hover {
+            background-color: rgba(0, 0, 0, 0.05);
+            transform: translateY(-2px);
+        }
+        
+        .post-stat.liked {
+            color: var(--bili-pink);
+        }
+        
+        .post-stat.commented {
+            color: var(--bili-blue);
+        }
+        
+        .post-stat.shared {
+            color: var(--community-color);
+        }
+        
+        .post-stat.favorited {
+            color: #FFD700;
+        }
+        
+        .sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .sidebar-card {
+            background-color: var(--card-bg);
+            border-radius: 16px;
+            padding: 20px;
+            box-shadow: 0 4px 12px var(--shadow-light);
+            border: 1px solid var(--border-color);
+            transition: var(--transition-normal);
+        }
+        
+        .sidebar-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 161, 214, 0.2);
+        }
+        
+        .sidebar-title {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: var(--community-color);
+            display: flex;
+            align-items: center;
+        }
+        
+        .sidebar-title::before {
+            content: "🔥";
+            margin-right: 8px;
+        }
+        
+        .hot-topic {
+            padding: 12px 0;
+            border-bottom: 1px solid var(--border-color);
+            transition: var(--transition-fast);
+            cursor: pointer;
+            border-radius: 4px;
+            padding-left: 8px;
+            padding-right: 8px;
+        }
+        
+        .hot-topic:hover {
+            background-color: rgba(0, 161, 214, 0.05);
+            transform: translateX(4px);
+        }
+        
+        .hot-topic:last-child {
+            border-bottom: none;
+        }
+        
+        .topic-title {
+            font-weight: bold;
+            margin-bottom: 5px;
+            color: var(--text-primary);
+        }
+        
+        .topic-stats {
+            color: var(--text-secondary);
+            font-size: 12px;
+        }
+        
+        .user-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .user-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px;
+            border-radius: 8px;
+            transition: var(--transition-fast);
+            cursor: pointer;
+        }
+        
+        .user-item:hover {
+            background-color: rgba(0, 161, 214, 0.05);
+            transform: translateX(4px);
+        }
+        
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--community-color) 0%, var(--community-color-light) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+            transition: var(--transition-normal);
+        }
+        
+        .user-item:hover .user-avatar {
+            transform: scale(1.1);
+        }
+        
+        .user-info {
+            flex-grow: 1;
+        }
+        
+        .user-name {
+            font-weight: bold;
+            font-size: 14px;
+        }
+        
+        .user-desc {
+            color: var(--text-secondary);
+            font-size: 12px;
+        }
+        
+        /* 收藏页面样式 */
+        .collections-tabs {
+            display: flex;
+            border-bottom: 1px solid var(--border-color);
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            background-color: white;
+            border-radius: 12px 12px 0 0;
+            padding: 0 10px;
+            box-shadow: 0 4px 12px var(--shadow-light);
+        }
+        
+        .collection-tab {
+            padding: 15px 20px;
+            cursor: pointer;
+            position: relative;
+            transition: all 0.3s;
+            font-weight: bold;
+            color: var(--text-secondary);
+        }
+        
+        .collection-tab:hover {
+            color: var(--bili-pink);
+            background-color: rgba(251, 114, 153, 0.05);
+        }
+        
+        .collection-tab.active {
+            color: var(--bili-pink);
+            font-weight: bold;
+        }
+        
+        .collection-tab.active::after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background-color: var(--bili-pink);
+            border-radius: 3px 3px 0 0;
+        }
+        
+        .collection-content {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .collection-content.active {
+            display: block;
+        }
+        
+        .collection-empty {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--text-secondary);
+        }
+        
+        .collection-empty-icon {
+            font-size: 60px;
+            margin-bottom: 20px;
+        }
+        
+        .collection-empty-text {
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+        
+        .collection-empty-desc {
+            font-size: 14px;
+            max-width: 400px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+        
+        /* AI推荐弹窗样式 */
+        .ai-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        .ai-modal-content {
+            background-color: white;
+            border-radius: 16px;
+            padding: 30px;
+            width: 90%;
+            max-width: 500px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+            animation: slideUp 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        @keyframes slideUp {
+            from { transform: translateY(30px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        
+        .ai-modal-content::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--ai-color), var(--ai-color-light));
+        }
+        
+        .ai-modal-title {
+            font-size: 22px;
+            margin-bottom: 15px;
+            color: var(--ai-color);
+            text-align: center;
+        }
+        
+        .ai-modal-desc {
+            color: var(--text-secondary);
+            margin-bottom: 20px;
+            text-align: center;
+            line-height: 1.6;
+        }
+        
+        .ai-input-group {
+            margin-bottom: 20px;
+        }
+        
+        .ai-input-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--text-primary);
+            font-weight: bold;
+        }
+        
+        .ai-input-group input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            outline: none;
+            transition: all 0.3s;
+            font-size: 14px;
+        }
+        
+        .ai-input-group input:focus {
+            border-color: var(--ai-color);
+            box-shadow: 0 0 0 3px rgba(0, 161, 214, 0.2);
+        }
+        
+        .ai-buttons {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+        }
+        
+        .ai-button {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: bold;
+            font-size: 14px;
+        }
+        
+        .ai-button.cancel {
+            background-color: #f0f0f0;
+            color: var(--text-secondary);
+        }
+        
+        .ai-button.cancel:hover {
+            background-color: #e0e0e0;
+            transform: translateY(-2px);
+        }
+        
+        .ai-button.submit {
+            background: linear-gradient(135deg, var(--ai-color) 0%, var(--ai-color-light) 100%);
+            color: white;
+            box-shadow: 0 4px 12px rgba(0, 161, 214, 0.3);
+        }
+        
+        .ai-button.submit:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(0, 161, 214, 0.4);
+        }
+        
+        /* 新手教程样式 */
+        .tutorial-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.7);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        .tutorial-content {
+            background-color: white;
+            border-radius: 16px;
+            padding: 30px;
+            width: 90%;
+            max-width: 600px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+            position: relative;
+            animation: slideUp 0.4s ease;
+        }
+        
+        .tutorial-content::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--bili-pink), var(--bili-pink-light));
+            border-radius: 16px 16px 0 0;
+        }
+        
+        .tutorial-title {
+            font-size: 26px;
+            margin-bottom: 15px;
+            color: var(--bili-pink);
+            text-align: center;
+        }
+        
+        .tutorial-step {
+            margin-bottom: 20px;
+        }
+        
+        .tutorial-step-title {
+            font-size: 20px;
+            margin-bottom: 10px;
+            color: var(--bili-pink-dark);
+            display: flex;
+            align-items: center;
+        }
+        
+        .tutorial-step-title::before {
+            content: '👉';
+            margin-right: 8px;
+        }
+        
+        .tutorial-step-desc {
+            color: var(--text-secondary);
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+        
+        .tutorial-highlight {
+            background-color: rgba(251, 114, 153, 0.1);
+            border: 2px dashed var(--bili-pink);
+            border-radius: 8px;
+            padding: 15px;
+            margin: 10px 0;
+        }
+        
+        .tutorial-highlight ul {
+            padding-left: 20px;
+        }
+        
+        .tutorial-highlight li {
+            margin-bottom: 8px;
+        }
+        
+        .tutorial-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+        }
+        
+        .tutorial-button {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: bold;
+            font-size: 14px;
+        }
+        
+        .tutorial-button.skip {
+            background-color: #f0f0f0;
+            color: var(--text-secondary);
+        }
+        
+        .tutorial-button.skip:hover {
+            background-color: #e0e0e0;
+            transform: translateY(-2px);
+        }
+        
+        .tutorial-button.prev {
+            background-color: #f0f0f0;
+            color: var(--text-secondary);
+        }
+        
+        .tutorial-button.prev:hover {
+            background-color: #e0e0e0;
+            transform: translateY(-2px);
+        }
+        
+        .tutorial-button.next {
+            background: linear-gradient(135deg, var(--bili-pink) 0%, var(--bili-pink-light) 100%);
+            color: white;
+            box-shadow: 0 4px 12px var(--shadow-medium);
+        }
+        
+        .tutorial-button.next:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px var(--shadow-heavy);
+        }
+        
+        .tutorial-progress {
+            display: flex;
+            justify-content: center;
+            margin-top: 15px;
+        }
+        
+        .progress-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: #e0e0e0;
+            margin: 0 5px;
+            transition: var(--transition-normal);
+        }
+        
+        .progress-dot.active {
+            background-color: var(--bili-pink);
+            transform: scale(1.2);
+        }
+        
+        /* 加载动画 */
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 20px;
+        }
+        
+        .loading.active {
+            display: block;
+        }
+        
+        .loading-spinner {
+            width: 40px;
+            height: 40px;
+            border: 4px solid rgba(0, 161, 214, 0.2);
+            border-radius: 50%;
+            border-top-color: var(--ai-color);
+            animation: spin 1s ease-in-out infinite;
+            margin: 0 auto 15px;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        /* 骨架屏加载效果 */
+        .skeleton {
+            background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+            background-size: 200% 100%;
+            animation: loading 1.5s ease-in-out infinite;
+            border-radius: 4px;
+        }
+        
+        @keyframes loading {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+        
+        .skeleton-card {
+            background-color: var(--card-bg);
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .skeleton-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            margin-bottom: 15px;
+        }
+        
+        .skeleton-line {
+            height: 16px;
+            margin-bottom: 10px;
+        }
+        
+        .skeleton-line.short {
+            width: 60%;
+        }
+        
+        /* 错误提示样式 */
+        .error-message {
+            background-color: #FFE4E9;
+            border: 1px solid #E05A7F;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 20px 0;
+            color: #E05A7F;
+            text-align: center;
+        }
+        
+        .error-message::before {
+            content: '⚠️ ';
+            margin-right: 8px;
+        }
+        
+        /* 转发弹窗样式 */
+        .share-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        .share-modal-content {
+            background-color: white;
+            border-radius: 16px;
+            padding: 30px;
+            width: 90%;
+            max-width: 500px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+            animation: slideUp 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .share-modal-content::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--community-color), var(--community-color-light));
+        }
+        
+        .share-modal-title {
+            font-size: 22px;
+            margin-bottom: 20px;
+            color: var(--community-color);
+            text-align: center;
+        }
+        
+        .share-platforms {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .share-platform {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            padding: 15px;
+            border-radius: 12px;
+        }
+        
+        .share-platform:hover {
+            background-color: rgba(0, 0, 0, 0.05);
+            transform: translateY(-5px);
+        }
+        
+        .platform-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            margin-bottom: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            transition: var(--transition-normal);
+        }
+        
+        .share-platform:hover .platform-icon {
+            transform: scale(1.1);
+        }
+        
+        .platform-name {
+            font-size: 14px;
+            text-align: center;
+        }
+        
+        .share-buttons {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+        }
+        
+        .share-button {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: bold;
+        }
+        
+        .share-button.cancel {
+            background-color: #f0f0f0;
+            color: var(--text-secondary);
+        }
+        
+        .share-button.cancel:hover {
+            background-color: #e0e0e0;
+            transform: translateY(-2px);
+        }
+        
+        footer {
+            background: linear-gradient(135deg, var(--bili-pink) 0%, var(--bili-pink-light) 100%);
+            padding: 40px 0;
+            margin-top: 60px;
+            text-align: center;
+            color: white;
+            font-size: 14px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.5), transparent);
+        }
+        
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .nav-tabs {
+                order: 3;
+                width: 100%;
+                margin-top: 15px;
+                justify-content: space-around;
+            }
+            
+            .search-container {
+                max-width: 100%;
+                margin: 15px 0;
+                order: 2;
+            }
+            
+            .user-actions {
+                align-self: flex-end;
+                margin-top: -40px;
+            }
+            
+            .categories-grid {
+                grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+            }
+            
+            .ai-categories-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .up-list {
+                grid-template-columns: 1fr;
+            }
+            
+            .community-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .tabs, .year-tabs, .collections-tabs {
+                overflow-x: auto;
+                white-space: nowrap;
+            }
+            
+            .share-platforms {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 新手教程 -->
+    <div class="tutorial-overlay" id="tutorial-overlay">
+        <div class="tutorial-content">
+            <h2 class="tutorial-title">(ﾉ◕ヮ◕)ﾉ*:･ﾟ✧ 欢迎使用Bilibili优质UP主发现平台</h2>
+            <div class="tutorial-step" id="tutorial-step-1">
+                <h3 class="tutorial-step-title">(・∀・) 平台介绍</h3>
+                <p class="tutorial-step-desc">这是一个帮助您发现Bilibili优质UP主的专业平台，打破信息茧房，全面了解各分区优质内容创作者 (๑•̀ㅂ•́)و✧</p>
+                <div class="tutorial-highlight">
+                    <p>平台提供四大核心功能：</p>
+                    <ul>
+                        <li>分区浏览 - 按内容领域发现UP主</li>
+                        <li>AI推荐 - 根据兴趣生成个性化推荐 </li>
+                        <li>社区讨论 - 与其他用户交流分享 </li>
+                        <li>UP主集合 - 创建自己的UP主推荐列表</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="tutorial-step" id="tutorial-step-2" style="display: none;">
+                <h3 class="tutorial-step-title">(￣ω￣) 分区浏览</h3>
+                <p class="tutorial-step-desc">点击任意分区图标进入该分区，查看四类UP主：</p>
+                <div class="tutorial-highlight">
+                    <ul>
+                        <li><strong>闪耀新星</strong> - 近期表现突出的新晋UP主</li>
+                        <li><strong>品质常青</strong> - 长期稳定输出高质量内容的UP主 </li>
+                        <li><strong>人气顶流</strong> - 该分区粉丝量最高的UP主 </li>
+                        <li><strong>历年百大</strong> - 历年获得B站百大UP主荣誉的创作者 </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="tutorial-step" id="tutorial-step-3" style="display: none;">
+                <h3 class="tutorial-step-title">(◕‿◕) AI智能推荐</h3>
+                <p class="tutorial-step-desc">点击AI智能推荐分区，输入您感兴趣的关键词，AI将为您生成个性化的UP主推荐 (＾ω＾)</p>
+                <div class="tutorial-highlight">
+                    <p>例如输入："影视,解说"</p>
+                    <p>AI将为您推荐影视解说细分领域的优质UP主 (ﾉ>ω<)ﾉ</p>
+                </div>
+            </div>
+            <div class="tutorial-step" id="tutorial-step-4" style="display: none;">
+                <h3 class="tutorial-step-title">(ﾉ◕ヮ◕)ﾉ*:･ﾟ✧ 社区功能</h3>
+                <p class="tutorial-step-desc">在社区中，您可以：</p>
+                <div class="tutorial-highlight">
+                    <ul>
+                        <li>浏览其他用户的讨论和分享</li>
+                        <li>创建自己的UP主推荐集合</li>
+                        <li>与其他用户交流互动</li>
+                        <li>发现更多优质内容</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="tutorial-buttons">
+                <button class="tutorial-button skip" id="tutorial-skip">(´；ω；｀) 跳过教程</button>
+                <div>
+                    <button class="tutorial-button prev" id="tutorial-prev" style="display: none;">(´・ω・`) 上一步</button>
+                    <button class="tutorial-button next" id="tutorial-next">(＾▽＾) 下一步</button>
+                </div>
+            </div>
+            <div class="tutorial-progress">
+                <div class="progress-dot active" id="progress-1"></div>
+                <div class="progress-dot" id="progress-2"></div>
+                <div class="progress-dot" id="progress-3"></div>
+                <div class="progress-dot" id="progress-4"></div>
+            </div>
+        </div>
+    </div>
+
+    <header role="banner">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo" role="img" aria-label="Bilibili优质UP主发现平台">
+                    <div class="logo-icon" aria-hidden="true">B</div>
+                    <span>优质UP主发现平台</span>
+                </div>
+                <nav class="nav-tabs" role="navigation" aria-label="主导航">
+                    <div class="nav-tab active" data-page="home" role="button" tabindex="0" aria-current="page">首页</div>
+                    <div class="nav-tab" data-page="community" role="button" tabindex="0">社区</div>
+                    <div class="nav-tab" data-page="collections" role="button" tabindex="0">我的收藏</div>
+                </nav>
+                <div class="search-container" role="search">
+                    <div class="search-box">
+                        <label for="search-input" class="sr-only">搜索UP主</label>
+                        <input type="text" placeholder="搜索UP主..." id="search-input" aria-label="搜索UP主" aria-autocomplete="list" aria-expanded="false">
+                        <div class="search-suggestions" id="search-suggestions" role="listbox" aria-label="搜索建议">
+                            <div class="search-suggestions-header">热门搜索</div>
+                            <div class="search-suggestion-item" role="option" tabindex="0">音乐区UP主</div>
+                            <div class="search-suggestion-item" role="option" tabindex="0">游戏解说</div>
+                            <div class="search-suggestion-item" role="option" tabindex="0">知识科普</div>
+                            <div class="search-suggestion-item" role="option" tabindex="0">美食探店</div>
+                            <div class="search-suggestions-header">搜索历史</div>
+                            <div class="search-history" id="search-history" role="list">
+                                <!-- 搜索历史将通过JavaScript动态生成 -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="user-actions">
+                    <a href="#" id="tutorial-link" aria-label="查看新手教程">新手教程</a>
+                    <a href="#" id="about-link" aria-label="关于本平台">关于</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- 首页 - 分区选择 -->
+        <section id="home-page" class="page-section active">
+            <div class="container">
+                <h1 class="main-title">(ﾉ◕ヮ◕)ﾉ*:･ﾟ✧ 发现Bilibili优质UP主</h1>
+                <p class="subtitle">打破信息茧房，全面了解各分区优质内容创作者</p>
+                
+                <!-- AI推荐分区独占一行 -->
+                <div class="ai-section">
+                    <h2 class="section-title">AI智能推荐</h2>
+                    <div class="ai-categories-grid">
+                        <div class="category-card ai-recommend" id="ai-recommend-card">
+                            <div class="category-icon">💡</div>
+                            <div class="category-name">AI智能推荐</div>
+                            <div class="category-desc">输入关键词，发现专属UP主</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 其他分区 -->
+                <h2 class="section-title" style="color: var(--bili-pink-dark);">全部分区</h2>
+                <div class="categories-grid">
+                    <!-- 分区卡片将通过JavaScript动态生成 -->
+                </div>
+            </div>
+        </section>
+
+        <!-- 社区页面 -->
+        <section id="community-page" class="page-section">
+            <div class="container">
+                <h1 class="main-title">(ﾉ◕ヮ◕)ﾉ*:･ﾟ✧ 社区讨论</h1>
+                <p class="subtitle">与其他用户交流分享，发现更多优质UP主</p>
+                
+                <div class="community-grid">
+                    <div class="posts-container">
+                        <!-- 帖子将通过JavaScript动态生成 -->
+                    </div>
+                    <div class="sidebar">
+                        <div class="sidebar-card">
+                            <h3 class="sidebar-title">热门话题</h3>
+                            <div class="hot-topics">
+                                <!-- 热门话题将通过JavaScript动态生成 -->
+                            </div>
+                        </div>
+                        <div class="sidebar-card">
+                            <h3 class="sidebar-title">活跃用户</h3>
+                            <div class="user-list">
+                                <!-- 活跃用户将通过JavaScript动态生成 -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 收藏页面 -->
+        <section id="collections-page" class="page-section">
+            <div class="container">
+                <h1 class="main-title">(ﾉ◕ヮ◕)ﾉ*:･ﾟ✧ 我的收藏</h1>
+                <p class="subtitle">管理您收藏的UP主、视频和帖子</p>
+                
+                <div class="collections-tabs">
+                    <div class="collection-tab active" data-collection="all">全部</div>
+                    <div class="collection-tab" data-collection="videos">视频</div>
+                    <div class="collection-tab" data-collection="posts">帖子</div>
+                    <div class="collection-tab" data-collection="custom">自定义</div>
+                </div>
+                
+                <!-- 全部收藏 -->
+                <div class="collection-content active" id="all-content">
+                    <div class="collection-empty">
+                        <div class="collection-empty-icon">(´・ω・｀)</div>
+                        <div class="collection-empty-text">这里空空的呢...</div>
+                        <div class="collection-empty-desc">您还没有收藏任何内容，快去首页发现有趣的UP主吧！ (◕‿◕)</div>
+                    </div>
+                </div>
+                
+                <!-- 视频收藏 -->
+                <div class="collection-content" id="videos-content">
+                    <div class="collection-empty">
+                        <div class="collection-empty-icon">(；一_一)</div>
+                        <div class="collection-empty-text">还没有收藏视频哦</div>
+                        <div class="collection-empty-desc">在浏览UP主时，点击视频旁边的收藏按钮即可收藏 (◕‿◕)</div>
+                    </div>
+                </div>
+                
+                <!-- 帖子收藏 -->
+                <div class="collection-content" id="posts-content">
+                    <div class="collection-empty">
+                        <div class="collection-empty-icon">(´；ω；｀)</div>
+                        <div class="collection-empty-text">还没有收藏帖子呢</div>
+                        <div class="collection-empty-desc">在社区中浏览帖子时，可以收藏您感兴趣的讨论 (◕‿◕)</div>
+                    </div>
+                </div>
+                
+                <!-- 自定义收藏 -->
+                <div class="collection-content" id="custom-content">
+                    <div class="collection-empty">
+                        <div class="collection-empty-icon">(｡•́︿•̀｡)</div>
+                        <div class="collection-empty-text">还没有创建自定义收藏</div>
+                        <div class="collection-empty-desc">您可以创建自己的收藏分类，整理您喜欢的UP主和内容 (◕‿◕)</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 详情页 - UP主列表 -->
+        <section id="detail-page" class="page-section">
+            <div class="container">
+                <div class="breadcrumb" id="breadcrumb">
+                    <!-- 面包屑导航将通过JavaScript动态生成 -->
+                </div>
+                
+                <div class="category-header">
+                    <div class="category-icon" id="detail-category-icon">音</div>
+                    <h2 class="category-title" id="detail-category-name">音乐区</h2>
+                </div>
+                
+                <div class="tabs" role="tablist" aria-label="UP主分类">
+                    <div class="tab active" data-tab="hot" role="tab" aria-selected="true" tabindex="0">闪耀新星</div>
+                    <div class="tab" data-tab="stable" role="tab" aria-selected="false" tabindex="0">品质常青</div>
+                    <div class="tab" data-tab="top" role="tab" aria-selected="false" tabindex="0">人气顶流</div>
+                    <div class="tab" data-tab="best" role="tab" aria-selected="false" tabindex="0">历年百大</div>
+                </div>
+                
+                <!-- 闪耀新星 -->
+                <div class="tab-content active" id="hot-content" role="tabpanel" aria-labelledby="hot-tab" aria-hidden="false">
+                    <div class="up-list">
+                        <!-- UP主卡片将通过JavaScript动态生成 -->
+                    </div>
+                </div>
+                
+                <!-- 品质常青 -->
+                <div class="tab-content" id="stable-content" role="tabpanel" aria-labelledby="stable-tab" aria-hidden="true">
+                    <div class="up-list">
+                        <!-- UP主卡片将通过JavaScript动态生成 -->
+                    </div>
+                </div>
+                
+                <!-- 人气顶流 -->
+                <div class="tab-content" id="top-content" role="tabpanel" aria-labelledby="top-tab" aria-hidden="true">
+                    <div class="up-list">
+                        <!-- UP主卡片将通过JavaScript动态生成 -->
+                    </div>
+                </div>
+                
+                <!-- 历年百大 -->
+                <div class="tab-content" id="best-content" role="tabpanel" aria-labelledby="best-tab" aria-hidden="true">
+                    <div class="year-tabs">
+                        <!-- 年度标签将通过JavaScript动态生成 -->
+                    </div>
+                    <div class="up-list">
+                        <!-- UP主卡片将通过JavaScript动态生成 -->
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- AI推荐弹窗 -->
+    <div class="ai-modal" id="ai-modal">
+        <div class="ai-modal-content">
+            <h2 class="ai-modal-title">(◕‿◕) AI智能推荐</h2>
+            <p class="ai-modal-desc">输入您感兴趣的关键词，AI将为您推荐相关领域的优质UP主 (＾ω＾)</p>
+            
+            <div class="ai-input-group">
+                <label for="ai-keywords">关键词（用逗号分隔）</label>
+                <input type="text" id="ai-keywords" placeholder="例如：财经,科普">
+            </div>
+            
+            <div class="ai-buttons">
+                <button class="ai-button cancel" id="ai-cancel">(´；ω；｀) 取消</button>
+                <button class="ai-button submit" id="ai-submit">(＾▽＾) 生成推荐</button>
+            </div>
+            
+            <div class="loading" id="ai-loading">
+                <div class="loading-spinner"></div>
+                <p>(￣ω￣;) AI正在分析关键词并生成推荐...</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 转发弹窗 -->
+    <div class="share-modal" id="share-modal">
+        <div class="share-modal-content">
+            <h2 class="share-modal-title">(ﾉ◕ヮ◕)ﾉ*:･ﾟ✧ 分享到</h2>
+            <div class="share-platforms">
+                <div class="share-platform" data-platform="wechat">
+                    <div class="platform-icon" style="background-color: #07C160; color: white;">微</div>
+                    <div class="platform-name">微信</div>
+                </div>
+                <div class="share-platform" data-platform="weibo">
+                    <div class="platform-icon" style="background-color: #E6162D; color: white;">微</div>
+                    <div class="platform-name">微博</div>
+                </div>
+                <div class="share-platform" data-platform="qq">
+                    <div class="platform-icon" style="background-color: #12B7F5; color: white;">Q</div>
+                    <div class="platform-name">QQ</div>
+                </div>
+                <div class="share-platform" data-platform="douyin">
+                    <div class="platform-icon" style="background-color: #000000; color: white;">抖</div>
+                    <div class="platform-name">抖音</div>
+                </div>
+                <div class="share-platform" data-platform="zhihu">
+                    <div class="platform-icon" style="background-color: #0084FF; color: white;">知</div>
+                    <div class="platform-name">知乎</div>
+                </div>
+                <div class="share-platform" data-platform="xiaohongshu">
+                    <div class="platform-icon" style="background-color: #FF2442; color: white;">红</div>
+                    <div class="platform-name">小红书</div>
+                </div>
+                <div class="share-platform" data-platform="bilibili">
+                    <div class="platform-icon" style="background-color: #FB7299; color: white;">B</div>
+                    <div class="platform-name">B站</div>
+                </div>
+                <div class="share-platform" data-platform="link">
+                    <div class="platform-icon" style="background-color: #666666; color: white;">链</div>
+                    <div class="platform-name">复制链接</div>
+                </div>
+            </div>
+            <div class="share-buttons">
+                <button class="share-button cancel" id="share-cancel">(´；ω；｀) 取消</button>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>(◕‿◕) B站优质UP主发现平台 - 个人项目展示</p>
+            <p>数据来源：AI生成的模拟数据 | 仅用于学习展示</p>
+        </div>
+    </footer>
+
+    <script>
+        // 模拟数据
+        const categories = [
+            { id: 1, name: '音乐', icon: '🎵' },
+            { id: 2, name: '舞蹈', icon: '💃' },
+            { id: 3, name: '动画', icon: '🎨' },
+            { id: 4, name: '绘画', icon: '🖌️' },
+            { id: 5, name: '鬼畜', icon: '👻' },
+            { id: 6, name: '游戏', icon: '🎮' },
+            { id: 7, name: '资讯', icon: '📰' },
+            { id: 8, name: '知识', icon: '📚' },
+            { id: 9, name: '人工智能', icon: '🤖' },
+            { id: 10, name: '科技数码', icon: '💻' },
+            { id: 11, name: '汽车', icon: '🚗' },
+            { id: 12, name: '时尚美妆', icon: '💄' },
+            { id: 13, name: '家装房产', icon: '🏠' },
+            { id: 14, name: '户外潮流', icon: '⛺' },
+            { id: 15, name: '健身', icon: '💪' },
+            { id: 16, name: '体育运动', icon: '⚽' },
+            { id: 17, name: '手工', icon: '✂️' },
+            { id: 18, name: '美食', icon: '🍜' },
+            { id: 19, name: '小剧场', icon: '🎪' },
+            { id: 20, name: '旅游出行', icon: '✈️' },
+            { id: 21, name: '三农', icon: '🌾' },
+            { id: 22, name: '动物', icon: '🐶' },
+            { id: 23, name: '亲子', icon: '👶' },
+            { id: 24, name: '健康', icon: '💊' }
+        ];
+
+        // 社区模拟数据
+        let communityData = {
+            posts: [
+                {
+                    id: 1,
+                    user: { name: '动漫达人小A', avatar: '动' },
+                    time: '2小时前',
+                    title: '2023年必看的10位动漫解说UP主',
+                    content: '整理了今年我个人认为最值得关注的10位动漫解说UP主，从新番速报到经典回顾，每个都有自己的特色和风格。特别推荐"动漫研究所"的深度解析系列，每一期都让人受益匪浅。',
+                    tags: ['#动漫推荐', '#UP主安利', '#新番解说'],
+                    likes: 128,
+                    comments: 42,
+                    shares: 15,
+                    liked: false,
+                    commented: false,
+                    shared: false,
+                    favorited: false
+                },
+                {
+                    id: 2,
+                    user: { name: '科技爱好者B', avatar: '科' },
+                    time: '5小时前',
+                    title: '科技区冷门但质量超高的UP主合集',
+                    content: '除了那些大家熟知的科技大V，其实还有很多小众但内容质量极高的科技UP主。这个合集收录了我在B站发现的5位宝藏科技UP主，涵盖硬件评测、软件教程、科技资讯等多个方向。',
+                    tags: ['#科技区', '#冷门宝藏', '#UP主合集'],
+                    likes: 96,
+                    comments: 28,
+                    shares: 9,
+                    liked: false,
+                    commented: false,
+                    shared: false,
+                    favorited: false
+                },
+                {
+                    id: 3,
+                    user: { name: '美食探索家C', avatar: '美' },
+                    time: '1天前',
+                    title: '美食区UP主推荐：从入门到精通',
+                    content: '作为美食区重度用户，整理了各个层级的美食UP主推荐。新手可以从"简单易学"系列开始，进阶用户可以关注"深度探店"和"美食文化"类的UP主。每个UP主都附上了我的推荐理由和代表作。',
+                    tags: ['#美食区', '#UP主推荐', '#入门指南'],
+                    likes: 215,
+                    comments: 67,
+                    shares: 32,
+                    liked: false,
+                    commented: false,
+                    shared: false,
+                    favorited: false
+                },
+                {
+                    id: 4,
+                    user: { name: '游戏老司机D', avatar: '游' },
+                    time: '2天前',
+                    title: '游戏区各类型UP主大盘点',
+                    content: '按照游戏类型整理了B站游戏区的优质UP主，包括单机游戏、网络游戏、手机游戏、独立游戏等各个方向。每个类型推荐3-5位代表性UP主，并附上他们的特色和代表作。',
+                    tags: ['#游戏区', '#UP主盘点', '#分类推荐'],
+                    likes: 178,
+                    comments: 53,
+                    shares: 21,
+                    liked: false,
+                    commented: false,
+                    shared: false,
+                    favorited: false
+                }
+            ],
+            hotTopics: [
+                { title: '2023年度UP主评选', posts: 342 },
+                { title: '新人UP主扶持计划', posts: 215 },
+                { title: '分区内容质量讨论', posts: 187 },
+                { title: 'UP主创作心得分享', posts: 156 },
+                { title: 'B站算法优化建议', posts: 132 }
+            ],
+            activeUsers: [
+                { name: '内容挖掘者', avatar: '挖', desc: 'UP主推荐达人' },
+                { name: '数据分析师', avatar: '数', desc: '数据可视化专家' },
+                { name: '社区管理员', avatar: '社', desc: '平台运营' },
+                { name: '动漫爱好者', avatar: '动', desc: '二次元内容创作者' },
+                { name: '科技评测官', avatar: '科', desc: '硬件发烧友' }
+            ]
+        };
+
+        // 搜索建议数据
+        const searchSuggestions = [
+            '音乐区UP主',
+            '游戏解说',
+            '知识科普',
+            '美食探店',
+            '舞蹈区',
+            '动画区',
+            '绘画教程',
+            '鬼畜视频',
+            '科技数码',
+            '时尚美妆',
+            '健身教程',
+            '手工制作'
+        ];
+
+        // 生成更多模拟UP主数据
+        function generateUpData() {
+            const upData = {};
+            
+            categories.forEach(category => {
+                upData[category.id] = {
+                    hot: generateHotUps(category.name),
+                    stable: generateStableUps(category.name),
+                    top: generateTopUps(category.name),
+                    best: generateBestUps(category.name)
+                };
+            });
+            
+            return upData;
+        }
+        
+        // 生成闪耀新星UP主数据
+        function generateHotUps(category) {
+            const ups = [];
+            const count = Math.floor(Math.random() * 3) + 3; // 3-5个UP主
+            
+            for (let i = 0; i < count; i++) {
+                ups.push({
+                    id: `${category}-hot-${i}`,
+                    name: `${category}新星${i+1}`,
+                    fans: `${Math.floor(Math.random() * 10) + 1}.${Math.floor(Math.random() * 10)}万`,
+                    description: `专注${category}领域，近期爆款视频播放量超${Math.floor(Math.random() * 50) + 20}万`,
+                    works: [
+                        { id: `${category}-hot-${i}-1`, title: `《${category}领域新发现》`, liked: false, favorited: false },
+                        { id: `${category}-hot-${i}-2`, title: `《${category}深度解析》`, liked: false, favorited: false },
+                        { id: `${category}-hot-${i}-3`, title: `《${category}实用技巧》`, liked: false, favorited: false }
+                    ],
+                    comments: [
+                        { user: `用户${Math.floor(Math.random() * 1000)}`, content: '视频质量很高，期待更多内容 (◕‿◕)' },
+                        { user: `${category}爱好者`, content: '分析得很到位，支持新人UP主 (•̀ᴗ•́)و' }
+                    ]
+                });
+            }
+            
+            return ups;
+        }
+        
+        // 生成品质常青UP主数据
+        function generateStableUps(category) {
+            const ups = [];
+            const count = Math.floor(Math.random() * 3) + 3; // 3-5个UP主
+            
+            for (let i = 0; i < count; i++) {
+                ups.push({
+                    id: `${category}-stable-${i}`,
+                    name: `${category}达人${i+1}`,
+                    fans: `${Math.floor(Math.random() * 500) + 50}万`,
+                    description: `长期深耕${category}领域，稳定输出高质量内容`,
+                    works: [
+                        { id: `${category}-stable-${i}-1`, title: `《${category}深度解析》系列`, liked: false, favorited: false },
+                        { id: `${category}-stable-${i}-2`, title: `《${category}实用技巧》`, liked: false, favorited: false },
+                        { id: `${category}-stable-${i}-3`, title: `《${category}行业动态》`, liked: false, favorited: false }
+                    ],
+                    comments: [
+                        { user: `老粉丝${Math.floor(Math.random() * 1000)}`, content: '从大学看到现在，质量一直在线 (◕‿◕)' },
+                        { user: `新观众${Math.floor(Math.random() * 1000)}`, content: '内容太棒了，每期必看 (ﾉ◕ヮ◕)ﾉ*:･ﾟ✧' }
+                    ]
+                });
+            }
+            
+            return ups;
+        }
+        
+        // 生成人气顶流UP主数据
+        function generateTopUps(category) {
+            const ups = [];
+            const count = 10; // TOP10
+            
+            for (let i = 0; i < count; i++) {
+                ups.push({
+                    id: `${category}-top-${i}`,
+                    name: `${category}大神${i+1}`,
+                    fans: `${Math.floor(Math.random() * 1000) + 500}万`,
+                    description: `${category}领域顶级UP主，粉丝量排名前列`,
+                    works: [
+                        { id: `${category}-top-${i}-1`, title: `《${category}经典回顾》`, liked: false, favorited: false },
+                        { id: `${category}-top-${i}-2`, title: `《${category}大师课》`, liked: false, favorited: false },
+                        { id: `${category}-top-${i}-3`, title: `《${category}深度解析》`, liked: false, favorited: false }
+                    ],
+                    comments: [
+                        { user: `粉丝${Math.floor(Math.random() * 10000)}`, content: '大神出品，必属精品 (☆▽☆)' },
+                        { user: `观众${Math.floor(Math.random() * 10000)}`, content: '每期视频都追，太喜欢了 (◕‿◕)' }
+                    ]
+                });
+            }
+            
+            return ups;
+        }
+        
+        // 生成历年百大UP主数据
+        function generateBestUps(category) {
+            const bestData = {};
+            const years = [2018, 2019, 2020, 2021, 2022, 2023, 2024];
+            
+            years.forEach(year => {
+                const ups = [];
+                const count = Math.floor(Math.random() * 5) + 3; // 3-7个UP主
+                
+                for (let i = 0; i < count; i++) {
+                    ups.push({
+                        id: `${category}-best-${year}-${i}`,
+                        name: `${category}百大${year}${i+1}`,
+                        fans: `${Math.floor(Math.random() * 800) + 200}万`,
+                        description: `${year}年${category}领域百大UP主，当年代表作引起广泛关注`,
+                        works: [
+                            { id: `${category}-best-${year}-${i}-1`, title: `《${year}年${category}年度盘点》`, liked: false, favorited: false },
+                            { id: `${category}-best-${year}-${i}-2`, title: `《${category}经典之作》`, liked: false, favorited: false },
+                            { id: `${category}-best-${year}-${i}-3`, title: `《${category}深度解析》`, liked: false, favorited: false }
+                        ],
+                        comments: [
+                            { user: `老观众${Math.floor(Math.random() * 10000)}`, content: `${year}年的经典作品，至今难忘 (◕‿◕)` },
+                            { user: `新粉丝${Math.floor(Math.random() * 10000)}`, content: '考古发现的好UP主，内容质量很高 (•̀ᴗ•́)و' }
+                        ]
+                    });
+                }
+                
+                bestData[year] = ups;
+            });
+            
+            return bestData;
+        }
+        
+        // 生成AI推荐数据
+        function generateAIRecommendations(keywords) {
+            // 模拟AI分析关键词并生成推荐
+            const keywordList = keywords.split(',').map(k => k.trim());
+            const categoryName = keywordList.join('、');
+            
+            return {
+                hot: generateAIHotUps(keywordList),
+                stable: generateAIStableUps(keywordList),
+                top: generateAITopUps(keywordList),
+                best: generateAIBestUps(keywordList),
+                categoryName: categoryName
+            };
+        }
+        
+        function generateAIHotUps(keywords) {
+            const ups = [];
+            const count = 4;
+            
+            for (let i = 0; i < count; i++) {
+                ups.push({
+                    id: `ai-hot-${i}`,
+                    name: `${keywords[0]}达人${i+1}`,
+                    fans: `${Math.floor(Math.random() * 20) + 5}.${Math.floor(Math.random() * 10)}万`,
+                    description: `专注${keywords.join('、')}领域，近期爆款视频播放量超${Math.floor(Math.random() * 100) + 50}万`,
+                    works: [
+                        { id: `ai-hot-${i}-1`, title: `《${keywords[0]}深度解析》`, liked: false, favorited: false },
+                        { id: `ai-hot-${i}-2`, title: `《${keywords.length > 1 ? keywords[1] : keywords[0]}实用技巧》`, liked: false, favorited: false },
+                        { id: `ai-hot-${i}-3`, title: `《${keywords.join('与')}关联分析》`, liked: false, favorited: false }
+                    ],
+                    comments: [
+                        { user: `用户${Math.floor(Math.random() * 1000)}`, content: 'AI推荐的内容很精准，完全符合我的兴趣 (◕‿◕)' },
+                        { user: `${keywords[0]}爱好者`, content: '这个UP主的内容质量很高，感谢AI推荐 (•̀ᴗ•́)و' }
+                    ]
+                });
+            }
+            
+            return ups;
+        }
+        
+        function generateAIStableUps(keywords) {
+            const ups = [];
+            const count = 4;
+            
+            for (let i = 0; i < count; i++) {
+                ups.push({
+                    id: `ai-stable-${i}`,
+                    name: `${keywords[0]}专家${i+1}`,
+                    fans: `${Math.floor(Math.random() * 300) + 100}万`,
+                    description: `长期深耕${keywords.join('、')}领域，内容质量稳定且深入`,
+                    works: [
+                        { id: `ai-stable-${i}-1`, title: `《${keywords[0]}系统教程》系列`, liked: false, favorited: false },
+                        { id: `ai-stable-${i}-2`, title: `《${keywords.length > 1 ? keywords[1] : keywords[0]}深度分析》`, liked: false, favorited: false },
+                        { id: `ai-stable-${i}-3`, title: `《${keywords.join('与')}综合指南》`, liked: false, favorited: false }
+                    ],
+                    comments: [
+                        { user: `老粉丝${Math.floor(Math.random() * 1000)}`, content: 'AI推荐的UP主确实很专业，内容质量很高 (◕‿◕)' },
+                        { user: `新观众${Math.floor(Math.random() * 1000)}`, content: '感谢AI推荐，找到了符合我兴趣的高质量内容 (ﾉ◕ヮ◕)ﾉ*:･ﾟ✧' }
+                    ]
+                });
+            }
+            
+            return ups;
+        }
+        
+        function generateAITopUps(keywords) {
+            const ups = [];
+            const count = 10;
+            
+            for (let i = 0; i < count; i++) {
+                ups.push({
+                    id: `ai-top-${i}`,
+                    name: `${keywords[0]}大神${i+1}`,
+                    fans: `${Math.floor(Math.random() * 800) + 300}万`,
+                    description: `${keywords.join('、')}领域顶级UP主，粉丝量庞大`,
+                    works: [
+                        { id: `ai-top-${i}-1`, title: `《${keywords[0]}经典回顾》`, liked: false, favorited: false },
+                        { id: `ai-top-${i}-2`, title: `《${keywords.length > 1 ? keywords[1] : keywords[0]}大师课》`, liked: false, favorited: false },
+                        { id: `ai-top-${i}-3`, title: `《${keywords.join('与')}深度解析》`, liked: false, favorited: false }
+                    ],
+                    comments: [
+                        { user: `粉丝${Math.floor(Math.random() * 10000)}`, content: 'AI推荐的UP主确实是大神级别，内容非常专业 (☆▽☆)' },
+                        { user: `观众${Math.floor(Math.random() * 10000)}`, content: '感谢AI帮我发现了这个领域的顶级创作者 (◕‿◕)' }
+                    ]
+                });
+            }
+            
+            return ups;
+        }
+        
+        function generateAIBestUps(keywords) {
+            const bestData = {};
+            const years = [2018, 2019, 2020, 2021, 2022, 2023, 2024];
+            
+            years.forEach(year => {
+                const ups = [];
+                const count = Math.floor(Math.random() * 4) + 3;
+                
+                for (let i = 0; i < count; i++) {
+                    ups.push({
+                        id: `ai-best-${year}-${i}`,
+                        name: `${keywords[0]}百大${year}${i+1}`,
+                        fans: `${Math.floor(Math.random() * 700) + 200}万`,
+                        description: `${year}年${keywords.join('、')}领域百大UP主，内容深受好评`,
+                        works: [
+                            { id: `ai-best-${year}-${i}-1`, title: `《${year}年${keywords[0]}年度盘点》`, liked: false, favorited: false },
+                            { id: `ai-best-${year}-${i}-2`, title: `《${keywords.join('与')}经典之作》`, liked: false, favorited: false },
+                            { id: `ai-best-${year}-${i}-3`, title: `《${keywords[0]}深度解析》`, liked: false, favorited: false }
+                        ],
+                        comments: [
+                            { user: `老观众${Math.floor(Math.random() * 10000)}`, content: `${year}年的经典作品，至今难忘 (◕‿◕)` },
+                            { user: `新粉丝${Math.floor(Math.random() * 10000)}`, content: 'AI帮我发现了这个宝藏UP主，内容质量很高 (•̀ᴗ•́)و' }
+                        ]
+                    });
+                }
+                
+                bestData[year] = ups;
+            });
+            
+            return bestData;
+        }
+        
+        // 生成模拟数据
+        const upData = generateUpData();
+        const years = [2018, 2019, 2020, 2021, 2022, 2023, 2024];
+
+        // 工具函数：防抖
+        function debounce(func, wait) {
+            let timeout;
+            return function executedFunction(...args) {
+                const later = () => {
+                    clearTimeout(timeout);
+                    func(...args);
+                };
+                clearTimeout(timeout);
+                timeout = setTimeout(later, wait);
+            };
+        }
+        
+        // 工具函数：节流
+        function throttle(func, limit) {
+            let inThrottle;
+            return function() {
+                const args = arguments;
+                const context = this;
+                if (!inThrottle) {
+                    func.apply(context, args);
+                    inThrottle = true;
+                    setTimeout(() => inThrottle = false, limit);
+                }
+            };
+        }
+        
+        // 错误处理函数
+        function handleError(error, context) {
+            console.error(`[${context}] 发生错误:`, error);
+            // 在实际项目中，这里可以发送错误日志到服务器
+            // 或者显示用户友好的错误提示
+        }
+        
+        // 初始化页面
+        document.addEventListener('DOMContentLoaded', function() {
+            try {
+                renderCategories();
+                renderCommunity();
+                setupEventListeners();
+                checkFirstVisit();
+                loadUserData();
+            } catch (error) {
+                handleError(error, '页面初始化');
+            }
+        });
+
+        // 检查是否是首次访问
+        function checkFirstVisit() {
+            // 为了演示效果，每次进入都显示教程
+            // if (!localStorage.getItem('tutorialCompleted')) {
+                showTutorial();
+            // }
+        }
+
+        // 显示新手教程
+        function showTutorial() {
+            document.getElementById('tutorial-overlay').style.display = 'flex';
+            currentTutorialStep = 1;
+            updateTutorialProgress();
+        }
+
+        // 更新教程进度
+        function updateTutorialProgress() {
+            // 隐藏所有步骤
+            for (let i = 1; i <= 4; i++) {
+                document.getElementById(`tutorial-step-${i}`).style.display = 'none';
+                document.getElementById(`progress-${i}`).classList.remove('active');
+            }
+            
+            // 显示当前步骤
+            document.getElementById(`tutorial-step-${currentTutorialStep}`).style.display = 'block';
+            document.getElementById(`progress-${currentTutorialStep}`).classList.add('active');
+            
+            // 更新按钮文本和显示状态
+            if (currentTutorialStep === 1) {
+                document.getElementById('tutorial-prev').style.display = 'none';
+                document.getElementById('tutorial-next').textContent = '(＾▽＾) 下一步';
+            } else if (currentTutorialStep === 4) {
+                document.getElementById('tutorial-prev').style.display = 'inline-block';
+                document.getElementById('tutorial-next').textContent = '(◕‿◕) 完成';
+            } else {
+                document.getElementById('tutorial-prev').style.display = 'inline-block';
+                document.getElementById('tutorial-next').textContent = '(＾▽＾) 下一步';
+            }
+        }
+
+        // 渲染分区
+        function renderCategories() {
+            const grid = document.querySelector('.categories-grid');
+            
+            categories.forEach(category => {
+                const card = document.createElement('div');
+                card.className = 'category-card';
+                card.dataset.id = category.id;
+                
+                card.innerHTML = `
+                    <div class="category-icon">${category.icon}</div>
+                    <div class="category-name">${category.name}</div>
+                `;
+                
+                grid.appendChild(card);
+            });
+        }
+
+        // 渲染社区内容
+        function renderCommunity() {
+            // 渲染帖子
+            const postsContainer = document.querySelector('.posts-container');
+            postsContainer.innerHTML = '';
+            
+            communityData.posts.forEach(post => {
+                const postCard = document.createElement('div');
+                postCard.className = 'post-card';
+                postCard.dataset.id = post.id;
+                
+                postCard.innerHTML = `
+                    <div class="post-header">
+                        <div class="post-avatar">${post.user.avatar}</div>
+                        <div class="post-user-info">
+                            <div class="post-username">${post.user.name}</div>
+                            <div class="post-time">${post.time}</div>
+                        </div>
+                    </div>
+                    <h3 class="post-title">${post.title}</h3>
+                    <div class="post-content">${post.content}</div>
+                    <div class="post-tags">
+                        ${post.tags.map(tag => `<span class="post-tag">${tag}</span>`).join('')}
+                    </div>
+                    <div class="post-stats">
+                        <div class="post-stat ${post.liked ? 'liked' : ''}" data-type="like" data-post-id="${post.id}">
+                            👍 ${post.likes}
+                        </div>
+                        <div class="post-stat ${post.commented ? 'commented' : ''}" data-type="comment" data-post-id="${post.id}">
+                            💬 ${post.comments}
+                        </div>
+                        <div class="post-stat ${post.favorited ? 'favorited' : ''}" data-type="favorite" data-post-id="${post.id}">
+                            ${post.favorited ? '★' : '☆'} 收藏
+                        </div>
+                        <div class="post-stat ${post.shared ? 'shared' : ''}" data-type="share" data-post-id="${post.id}">
+                            📤 ${post.shares}
+                        </div>
+                    </div>
+                `;
+                
+                postsContainer.appendChild(postCard);
+            });
+            
+            // 渲染热门话题
+            const hotTopicsContainer = document.querySelector('.hot-topics');
+            hotTopicsContainer.innerHTML = '';
+            communityData.hotTopics.forEach(topic => {
+                const topicElement = document.createElement('div');
+                topicElement.className = 'hot-topic';
+                
+                topicElement.innerHTML = `
+                    <div class="topic-title">${topic.title}</div>
+                    <div class="topic-stats">${topic.posts} 条讨论</div>
+                `;
+                
+                hotTopicsContainer.appendChild(topicElement);
+            });
+            
+            // 渲染活跃用户
+            const userListContainer = document.querySelector('.user-list');
+            userListContainer.innerHTML = '';
+            communityData.activeUsers.forEach(user => {
+                const userElement = document.createElement('div');
+                userElement.className = 'user-item';
+                
+                userElement.innerHTML = `
+                    <div class="user-avatar">${user.avatar}</div>
+                    <div class="user-info">
+                        <div class="user-name">${user.name}</div>
+                        <div class="user-desc">${user.desc}</div>
+                    </div>
+                `;
+                
+                userListContainer.appendChild(userElement);
+            });
+        }
+
+        // 设置事件监听
+        function setupEventListeners() {
+            // 导航标签切换
+            document.querySelectorAll('.nav-tab').forEach(tab => {
+                // 点击事件
+                tab.addEventListener('click', function() {
+                    const page = this.dataset.page;
+                    switchPage(page);
+                    
+                    // 更新激活状态
+                    document.querySelectorAll('.nav-tab').forEach(t => {
+                        t.classList.remove('active');
+                        t.removeAttribute('aria-current');
+                    });
+                    this.classList.add('active');
+                    this.setAttribute('aria-current', 'page');
+                });
+                
+                // 键盘导航支持
+                tab.addEventListener('keydown', function(e) {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        this.click();
+                    }
+                });
+            });
+            
+            // 分区点击事件
+            document.querySelectorAll('.category-card').forEach(card => {
+                card.addEventListener('click', function() {
+                    const categoryId = this.dataset.id;
+                    if (categoryId) {
+                        showCategoryDetail(parseInt(categoryId));
+                    }
+                });
+            });
+            
+            // AI推荐分区点击事件
+            document.getElementById('ai-recommend-card').addEventListener('click', function() {
+                showAIModal();
+            });
+            
+            // 搜索框事件
+            const searchInput = document.getElementById('search-input');
+            const searchSuggestions = document.getElementById('search-suggestions');
+            
+            searchInput.addEventListener('focus', function() {
+                searchSuggestions.classList.add('active');
+                updateSearchHistory();
+            });
+            
+            // 使用防抖优化搜索输入
+            const debouncedSearch = debounce(function(value) {
+                if (value.trim().length > 0) {
+                    // 简化版搜索功能 - 实际项目中需要更复杂的实现
+                    console.log('搜索:', value);
+                    // 这里可以添加实际的搜索逻辑
+                }
+            }, 300);
+            
+            searchInput.addEventListener('input', function(e) {
+                debouncedSearch(e.target.value);
+            });
+            
+            // 支持键盘导航
+            searchInput.addEventListener('keydown', function(e) {
+                const suggestions = document.querySelectorAll('.search-suggestion-item, .search-history-item');
+                const activeSuggestion = document.querySelector('.search-suggestion-item:hover, .search-history-item:hover');
+                
+                if (e.key === 'ArrowDown' && suggestions.length > 0) {
+                    e.preventDefault();
+                    const currentIndex = Array.from(suggestions).indexOf(activeSuggestion);
+                    const nextIndex = currentIndex < suggestions.length - 1 ? currentIndex + 1 : 0;
+                    suggestions[nextIndex].focus();
+                } else if (e.key === 'ArrowUp' && suggestions.length > 0) {
+                    e.preventDefault();
+                    const currentIndex = Array.from(suggestions).indexOf(activeSuggestion);
+                    const prevIndex = currentIndex > 0 ? currentIndex - 1 : suggestions.length - 1;
+                    suggestions[prevIndex].focus();
+                } else if (e.key === 'Enter') {
+                    e.preventDefault();
+                    if (activeSuggestion) {
+                        activeSuggestion.click();
+                    } else if (this.value.trim()) {
+                        performSearch(this.value.trim());
+                    }
+                } else if (e.key === 'Escape') {
+                    searchSuggestions.classList.remove('active');
+                    this.blur();
+                }
+            });
+            
+            // 点击页面其他区域关闭搜索建议
+            document.addEventListener('click', function(e) {
+                if (!e.target.closest('.search-container')) {
+                    searchSuggestions.classList.remove('active');
+                }
+            });
+            
+            // 搜索建议点击事件
+            document.querySelectorAll('.search-suggestion-item').forEach(item => {
+                item.addEventListener('click', function() {
+                    searchInput.value = this.textContent;
+                    searchSuggestions.classList.remove('active');
+                    // 执行搜索
+                    performSearch(this.textContent);
+                });
+            });
+            
+            // 标签页切换
+            document.querySelectorAll('.tab').forEach(tab => {
+                tab.addEventListener('click', function() {
+                    const tabType = this.dataset.tab;
+                    switchTab(tabType);
+                });
+                
+                // 键盘导航支持
+                tab.addEventListener('keydown', function(e) {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        this.click();
+                    }
+                });
+            });
+            
+            // 收藏标签页切换
+            document.querySelectorAll('.collection-tab').forEach(tab => {
+                tab.addEventListener('click', function() {
+                    const collectionType = this.dataset.collection;
+                    switchCollectionTab(collectionType);
+                    
+                    // 更新激活状态
+                    document.querySelectorAll('.collection-tab').forEach(t => t.classList.remove('active'));
+                    this.classList.add('active');
+                });
+            });
+            
+            // AI弹窗按钮事件
+            document.getElementById('ai-cancel').addEventListener('click', function() {
+                hideAIModal();
+            });
+            
+            document.getElementById('ai-submit').addEventListener('click', function() {
+                submitAIRequest();
+            });
+            
+            // 新手教程链接
+            document.getElementById('tutorial-link').addEventListener('click', function(e) {
+                e.preventDefault();
+                showTutorial();
+            });
+            
+            // 教程按钮事件
+            document.getElementById('tutorial-skip').addEventListener('click', function() {
+                hideTutorial();
+            });
+            
+            document.getElementById('tutorial-prev').addEventListener('click', function() {
+                if (currentTutorialStep > 1) {
+                    currentTutorialStep--;
+                    updateTutorialProgress();
+                }
+            });
+            
+            document.getElementById('tutorial-next').addEventListener('click', function() {
+                if (currentTutorialStep < 4) {
+                    currentTutorialStep++;
+                    updateTutorialProgress();
+                } else {
+                    hideTutorial();
+                }
+            });
+            
+            // 社区互动按钮事件
+            document.addEventListener('click', function(e) {
+                if (e.target.classList.contains('post-stat') || e.target.parentElement.classList.contains('post-stat')) {
+                    const statElement = e.target.classList.contains('post-stat') ? e.target : e.target.parentElement;
+                    const postId = parseInt(statElement.dataset.postId);
+                    const type = statElement.dataset.type;
+                    
+                    handlePostInteraction(postId, type, statElement);
+                }
+                
+                // 视频点赞和收藏按钮
+                if (e.target.classList.contains('action-btn') || e.target.parentElement.classList.contains('action-btn')) {
+                    const btn = e.target.classList.contains('action-btn') ? e.target : e.target.parentElement;
+                    const workId = btn.dataset.workId;
+                    const type = btn.dataset.type;
+                    
+                    handleWorkInteraction(workId, type, btn);
+                }
+            });
+            
+            // 转发弹窗事件
+            document.getElementById('share-cancel').addEventListener('click', function() {
+                hideShareModal();
+            });
+            
+            // 转发平台选择事件
+            document.querySelectorAll('.share-platform').forEach(platform => {
+                platform.addEventListener('click', function() {
+                    const platformName = this.dataset.platform;
+                    handleShare(platformName);
+                });
+            });
+        }
+        
+        // 执行搜索
+        function performSearch(query) {
+            if (!query || query.trim().length === 0) {
+                return;
+            }
+            
+            try {
+                // 添加到搜索历史
+                addToSearchHistory(query);
+                
+                // 关闭搜索建议
+                document.getElementById('search-suggestions').classList.remove('active');
+                
+                // 在实际应用中，这里会执行搜索并显示结果
+                // 这里我们简单模拟一下
+                console.log(`(◕‿◕) 正在搜索: ${query}`);
+                // 可以在这里添加实际的搜索逻辑和结果展示
+            } catch (error) {
+                handleError(error, '执行搜索');
+            }
+        }
+        
+        // 添加到搜索历史
+        function addToSearchHistory(query) {
+            let searchHistory = JSON.parse(localStorage.getItem('searchHistory') || '[]');
+            
+            // 如果已存在，先移除
+            searchHistory = searchHistory.filter(item => item !== query);
+            
+            // 添加到开头
+            searchHistory.unshift(query);
+            
+            // 限制历史记录数量
+            if (searchHistory.length > 5) {
+                searchHistory = searchHistory.slice(0, 5);
+            }
+            
+            localStorage.setItem('searchHistory', JSON.stringify(searchHistory));
+            updateSearchHistory();
+        }
+        
+        // 更新搜索历史显示
+        function updateSearchHistory() {
+            const searchHistoryContainer = document.getElementById('search-history');
+            const searchHistory = JSON.parse(localStorage.getItem('searchHistory') || '[]');
+            
+            searchHistoryContainer.innerHTML = '';
+            
+            if (searchHistory.length === 0) {
+                searchHistoryContainer.innerHTML = '<div style="padding: 12px 15px; color: #999; text-align: center;">暂无搜索历史</div>';
+                return;
+            }
+            
+            searchHistory.forEach(item => {
+                const historyItem = document.createElement('div');
+                historyItem.className = 'search-history-item';
+                historyItem.textContent = item;
+                
+                historyItem.addEventListener('click', function() {
+                    document.getElementById('search-input').value = item;
+                    performSearch(item);
+                });
+                
+                searchHistoryContainer.appendChild(historyItem);
+            });
+        }
+        
+        // 处理视频作品互动
+        function handleWorkInteraction(workId, type, btn) {
+            // 在实际应用中，这里会与后端交互
+            // 这里我们简单模拟一下
+            
+            if (type === 'like') {
+                if (btn.classList.contains('liked')) {
+                    btn.classList.remove('liked');
+                    btn.textContent = '👍';
+                } else {
+                    btn.classList.add('liked');
+                    btn.textContent = '❤️';
+                }
+            } else if (type === 'favorite') {
+                if (btn.classList.contains('favorited')) {
+                    btn.classList.remove('favorited');
+                    btn.textContent = '☆';
+                } else {
+                    btn.classList.add('favorited');
+                    btn.textContent = '★';
+                    
+                    // 添加到收藏
+                    addToFavorites('videos', {
+                        id: workId,
+                        title: btn.dataset.title,
+                        type: 'video'
+                    });
+                }
+            }
+            
+            // 保存状态到localStorage
+            saveUserData();
+        }
+        
+        // 添加到收藏
+        function addToFavorites(type, item) {
+            let favorites = JSON.parse(localStorage.getItem('favorites') || '{}');
+            
+            if (!favorites[type]) {
+                favorites[type] = [];
+            }
+            
+            // 检查是否已存在
+            const exists = favorites[type].some(fav => fav.id === item.id);
+            
+            if (!exists) {
+                favorites[type].push(item);
+                localStorage.setItem('favorites', JSON.stringify(favorites));
+            }
+        }
+        
+        // 切换收藏标签页
+        function switchCollectionTab(collectionType) {
+            // 更新激活状态
+            document.querySelectorAll('.collection-content').forEach(content => {
+                content.classList.remove('active');
+            });
+            document.getElementById(`${collectionType}-content`).classList.add('active');
+        }
+        
+        // 处理帖子互动
+        function handlePostInteraction(postId, type, element) {
+            const post = communityData.posts.find(p => p.id === postId);
+            if (!post) return;
+            
+            switch(type) {
+                case 'like':
+                    if (!post.liked) {
+                        post.likes++;
+                        post.liked = true;
+                        element.textContent = `👍 ${post.likes}`;
+                        element.classList.add('liked');
+                    } else {
+                        post.likes--;
+                        post.liked = false;
+                        element.textContent = `👍 ${post.likes}`;
+                        element.classList.remove('liked');
+                    }
+                    break;
+                    
+                case 'comment':
+                    if (!post.commented) {
+                        post.comments++;
+                        post.commented = true;
+                        element.textContent = `💬 ${post.comments}`;
+                        element.classList.add('commented');
+                    } else {
+                        post.comments--;
+                        post.commented = false;
+                        element.textContent = `💬 ${post.comments}`;
+                        element.classList.remove('commented');
+                    }
+                    break;
+                    
+                case 'favorite':
+                    if (!post.favorited) {
+                        post.favorited = true;
+                        element.textContent = `★ 收藏`;
+                        element.classList.add('favorited');
+                        
+                        // 添加到收藏
+                        addToFavorites('posts', {
+                            id: post.id,
+                            title: post.title,
+                            type: 'post'
+                        });
+                    } else {
+                        post.favorited = false;
+                        element.textContent = `☆ 收藏`;
+                        element.classList.remove('favorited');
+                    }
+                    break;
+                    
+                case 'share':
+                    showShareModal(post);
+                    break;
+            }
+            
+            // 保存状态到localStorage
+            saveUserData();
+        }
+        
+        // 显示转发弹窗
+        function showShareModal(post) {
+            currentSharedPost = post;
+            document.getElementById('share-modal').style.display = 'flex';
+        }
+        
+        // 隐藏转发弹窗
+        function hideShareModal() {
+            document.getElementById('share-modal').style.display = 'none';
+        }
+        
+        // 处理分享
+        function handleShare(platform) {
+            if (!currentSharedPost) return;
+            
+            // 模拟分享成功
+            currentSharedPost.shares++;
+            const postElement = document.querySelector(`.post-card[data-id="${currentSharedPost.id}"]`);
+            if (postElement) {
+                const shareStat = postElement.querySelector('.post-stat[data-type="share"]');
+                shareStat.textContent = `📤 ${currentSharedPost.shares}`;
+                shareStat.classList.add('shared');
+            }
+            
+            // 显示分享成功提示
+            let platformName = '';
+            switch(platform) {
+                case 'wechat': platformName = '微信'; break;
+                case 'weibo': platformName = '微博'; break;
+                case 'qq': platformName = 'QQ'; break;
+                case 'douyin': platformName = '抖音'; break;
+                case 'zhihu': platformName = '知乎'; break;
+                case 'xiaohongshu': platformName = '小红书'; break;
+                case 'bilibili': platformName = 'B站'; break;
+                case 'link': platformName = '链接'; break;
+            }
+            
+            alert(`(◕‿◕) 已分享到${platformName}`);
+            hideShareModal();
+        }
+
+        // 切换页面
+        function switchPage(page) {
+            document.querySelectorAll('.page-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            document.getElementById(`${page}-page`).classList.add('active');
+        }
+
+        // 隐藏教程
+        function hideTutorial() {
+            document.getElementById('tutorial-overlay').style.display = 'none';
+            localStorage.setItem('tutorialCompleted', 'true');
+        }
+
+        // 显示AI推荐弹窗
+        function showAIModal() {
+            document.getElementById('ai-modal').style.display = 'flex';
+        }
+        
+        // 隐藏AI推荐弹窗
+        function hideAIModal() {
+            document.getElementById('ai-modal').style.display = 'none';
+            document.getElementById('ai-keywords').value = '';
+            document.getElementById('ai-loading').classList.remove('active');
+        }
+        
+        // 提交AI推荐请求
+        function submitAIRequest() {
+            try {
+                const keywords = document.getElementById('ai-keywords').value.trim();
+                if (!keywords) {
+                    // 使用更友好的提示方式
+                    const input = document.getElementById('ai-keywords');
+                    input.focus();
+                    input.style.borderColor = '#E05A7F';
+                    setTimeout(() => {
+                        input.style.borderColor = '';
+                    }, 2000);
+                    return;
+                }
+                
+                // 禁用提交按钮，防止重复提交
+                const submitBtn = document.getElementById('ai-submit');
+                submitBtn.disabled = true;
+                submitBtn.textContent = '(￣ω￣;) 生成中...';
+                
+            // 显示加载动画
+            document.getElementById('ai-loading').classList.add('active');
+                
+                // 模拟AI处理延迟
+                setTimeout(function() {
+                    try {
+                        // 生成AI推荐数据
+                        const aiData = generateAIRecommendations(keywords);
+                        
+                        // 隐藏弹窗和加载动画
+                        hideAIModal();
+                        
+                        // 恢复提交按钮
+                        submitBtn.disabled = false;
+                        submitBtn.textContent = '(＾▽＾) 生成推荐';
+                        
+                        // 显示AI推荐结果
+                        showAIRecommendations(aiData, keywords);
+                    } catch (error) {
+                        handleError(error, '生成AI推荐');
+                        document.getElementById('ai-loading').classList.remove('active');
+                        submitBtn.disabled = false;
+                        submitBtn.textContent = '(＾▽＾) 生成推荐';
+                        // 显示错误提示
+                        showErrorMessage('生成推荐时出现错误，请稍后重试');
+                    }
+                }, 2000);
+            } catch (error) {
+                handleError(error, '提交AI请求');
+            }
+        }
+        
+        // 显示AI推荐结果
+        function showAIRecommendations(aiData, keywords) {
+            // 更新详情页标题和图标
+            document.getElementById('detail-category-icon').textContent = '🤖';
+            document.getElementById('detail-category-name').textContent = `AI推荐: ${aiData.categoryName}`;
+            
+            // 渲染各类型UP主
+            renderAIUpList('hot', aiData.hot);
+            renderAIUpList('stable', aiData.stable);
+            renderAIUpList('top', aiData.top);
+            renderAIYearTabs(aiData.best);
+            renderAIBestUpList(aiData.best, 2024); // 默认显示2024年
+            
+            // 更新面包屑导航
+            updateBreadcrumb('AI推荐', aiData.categoryName);
+            
+            // 切换到详情页
+            switchPage('detail');
+        }
+
+        // 显示分区详情
+        function showCategoryDetail(categoryId) {
+            const category = categories.find(c => c.id === categoryId);
+            if (!category) return;
+            
+            // 更新详情页标题和图标
+            document.getElementById('detail-category-icon').textContent = category.icon;
+            document.getElementById('detail-category-name').textContent = category.name;
+            
+            // 渲染各类型UP主
+            renderUpList('hot', categoryId);
+            renderUpList('stable', categoryId);
+            renderUpList('top', categoryId);
+            renderYearTabs(categoryId);
+            renderBestUpList(categoryId, 2024); // 默认显示2024年
+            
+            // 更新面包屑导航
+            updateBreadcrumb('分区', category.name);
+            
+            // 切换到详情页
+            switchPage('detail');
+        }
+
+        // 更新面包屑导航
+        function updateBreadcrumb(type, name) {
+            const breadcrumb = document.getElementById('breadcrumb');
+            
+            let breadcrumbHTML = '';
+            
+            if (type === '分区') {
+                breadcrumbHTML = `
+                    <div class="breadcrumb-item" data-page="home">首页</div>
+                    <div class="breadcrumb-separator">></div>
+                    <div class="breadcrumb-item" data-page="detail">${name}</div>
+                    <div class="breadcrumb-separator">></div>
+                    <div class="breadcrumb-item current" id="current-tab">闪耀新星</div>
+                `;
+            } else if (type === 'AI推荐') {
+                breadcrumbHTML = `
+                    <div class="breadcrumb-item" data-page="home">首页</div>
+                    <div class="breadcrumb-separator">></div>
+                    <div class="breadcrumb-item" data-page="detail">AI推荐</div>
+                    <div class="breadcrumb-separator">></div>
+                    <div class="breadcrumb-item current" id="current-tab">${name}</div>
+                `;
+            }
+            
+            breadcrumb.innerHTML = breadcrumbHTML;
+            
+            // 为面包屑添加点击事件
+            breadcrumb.querySelectorAll('.breadcrumb-item:not(.current)').forEach(item => {
+                item.addEventListener('click', function() {
+                    const page = this.dataset.page;
+                    if (page === 'home') {
+                        switchPage('home');
+                        document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+                        document.querySelector('.nav-tab[data-page="home"]').classList.add('active');
+                    }
+                });
+            });
+        }
+
+        // 更新当前标签页
+        function updateCurrentTab(tabName) {
+            const currentTab = document.getElementById('current-tab');
+            if (currentTab) {
+                currentTab.textContent = tabName;
+            }
+        }
+
+        // 渲染UP主列表
+        function renderUpList(type, categoryId) {
+            const container = document.getElementById(`${type}-content`).querySelector('.up-list');
+            container.innerHTML = '';
+            
+            const upList = upData[categoryId] ? upData[categoryId][type] : [];
+            
+            if (upList.length === 0) {
+                container.innerHTML = '<p style="text-align: center; padding: 40px; color: #999;">(´・ω・｀) 暂无数据</p>';
+                return;
+            }
+            
+            upList.forEach(up => {
+                const card = document.createElement('div');
+                card.className = 'up-card';
+                
+                card.innerHTML = `
+                    <div class="up-header">
+                        <div class="up-avatar">${up.name.substring(0,2)}</div>
+                        <div class="up-info">
+                            <div class="up-name">${up.name}</div>
+                            <div class="up-fans">${up.fans} 粉丝</div>
+                        </div>
+                    </div>
+                    <div class="up-description">${up.description}</div>
+                    <div class="up-works">
+                        <div class="works-title">代表作</div>
+                        ${up.works.map(work => `
+                            <div class="work-item">
+                                <span>${work.title}</span>
+                                <div class="work-item-actions">
+                                    <button class="action-btn ${work.liked ? 'liked' : ''}" data-type="like" data-work-id="${work.id}">
+                                        ${work.liked ? '❤️' : '👍'}
+                                    </button>
+                                    <button class="action-btn ${work.favorited ? 'favorited' : ''}" data-type="favorite" data-work-id="${work.id}" data-title="${work.title}">
+                                        ${work.favorited ? '★' : '☆'}
+                                    </button>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                    <div class="up-comments">
+                        <div class="comments-title">高赞评价</div>
+                        ${up.comments.map(comment => `
+                            <div class="comment-item">
+                                <span class="comment-user">${comment.user}:</span>
+                                ${comment.content}
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+                
+                container.appendChild(card);
+            });
+        }
+        
+        // 渲染AI推荐UP主列表
+        function renderAIUpList(type, upList) {
+            const container = document.getElementById(`${type}-content`).querySelector('.up-list');
+            container.innerHTML = '';
+            
+            if (upList.length === 0) {
+                container.innerHTML = '<p style="text-align: center; padding: 40px; color: #999;">(´・ω・｀) 暂无数据</p>';
+                return;
+            }
+            
+            upList.forEach(up => {
+                const card = document.createElement('div');
+                card.className = 'up-card';
+                
+                card.innerHTML = `
+                    <div class="up-header">
+                        <div class="up-avatar">${up.name.substring(0,2)}</div>
+                        <div class="up-info">
+                            <div class="up-name">${up.name}</div>
+                            <div class="up-fans">${up.fans} 粉丝</div>
+                        </div>
+                    </div>
+                    <div class="up-description">${up.description}</div>
+                    <div class="up-works">
+                        <div class="works-title">代表作</div>
+                        ${up.works.map(work => `
+                            <div class="work-item">
+                                <span>${work.title}</span>
+                                <div class="work-item-actions">
+                                    <button class="action-btn ${work.liked ? 'liked' : ''}" data-type="like" data-work-id="${work.id}">
+                                        ${work.liked ? '❤️' : '👍'}
+                                    </button>
+                                    <button class="action-btn ${work.favorited ? 'favorited' : ''}" data-type="favorite" data-work-id="${work.id}" data-title="${work.title}">
+                                        ${work.favorited ? '★' : '☆'}
+                                    </button>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                    <div class="up-comments">
+                        <div class="comments-title">高赞评价</div>
+                        ${up.comments.map(comment => `
+                            <div class="comment-item">
+                                <span class="comment-user">${comment.user}:</span>
+                                ${comment.content}
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+                
+                container.appendChild(card);
+            });
+        }
+
+        // 渲染年度标签
+        function renderYearTabs(categoryId) {
+            const container = document.querySelector('.year-tabs');
+            container.innerHTML = '';
+            
+            years.forEach(year => {
+                const tab = document.createElement('div');
+                tab.className = 'year-tab';
+                if (year === 2024) tab.classList.add('active');
+                tab.textContent = `${year}年`;
+                tab.dataset.year = year;
+                
+                tab.addEventListener('click', function() {
+                    document.querySelectorAll('.year-tab').forEach(t => t.classList.remove('active'));
+                    this.classList.add('active');
+                    renderBestUpList(categoryId, year);
+                });
+                
+                container.appendChild(tab);
+            });
+        }
+        
+        // 渲染AI推荐年度标签
+        function renderAIYearTabs(bestData) {
+            const container = document.querySelector('.year-tabs');
+            container.innerHTML = '';
+            
+            years.forEach(year => {
+                if (bestData[year] && bestData[year].length > 0) {
+                    const tab = document.createElement('div');
+                    tab.className = 'year-tab';
+                    if (year === 2024) tab.classList.add('active');
+                    tab.textContent = `${year}年`;
+                    tab.dataset.year = year;
+                    
+                    tab.addEventListener('click', function() {
+                        document.querySelectorAll('.year-tab').forEach(t => t.classList.remove('active'));
+                        this.classList.add('active');
+                        renderAIBestUpList(bestData, year);
+                    });
+                    
+                    container.appendChild(tab);
+                }
+            });
+        }
+
+        // 渲染历年百大UP主列表
+        function renderBestUpList(categoryId, year) {
+            const container = document.getElementById('best-content').querySelector('.up-list');
+            container.innerHTML = '';
+            
+            const upList = upData[categoryId] && upData[categoryId].best ? upData[categoryId].best[year] : [];
+            
+            if (upList.length === 0) {
+                container.innerHTML = '<p style="text-align: center; padding: 40px; color: #999;">(´・ω・｀) 暂无数据</p>';
+                return;
+            }
+            
+            upList.forEach(up => {
+                const card = document.createElement('div');
+                card.className = 'up-card';
+                
+                card.innerHTML = `
+                    <div class="up-header">
+                        <div class="up-avatar">${up.name.substring(0,2)}</div>
+                        <div class="up-info">
+                            <div class="up-name">${up.name}</div>
+                            <div class="up-fans">${up.fans} 粉丝</div>
+                        </div>
+                    </div>
+                    <div class="up-description">${up.description}</div>
+                    <div class="up-works">
+                        <div class="works-title">代表作</div>
+                        ${up.works.map(work => `
+                            <div class="work-item">
+                                <span>${work.title}</span>
+                                <div class="work-item-actions">
+                                    <button class="action-btn ${work.liked ? 'liked' : ''}" data-type="like" data-work-id="${work.id}">
+                                        ${work.liked ? '❤️' : '👍'}
+                                    </button>
+                                    <button class="action-btn ${work.favorited ? 'favorited' : ''}" data-type="favorite" data-work-id="${work.id}" data-title="${work.title}">
+                                        ${work.favorited ? '★' : '☆'}
+                                    </button>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                    <div class="up-comments">
+                        <div class="comments-title">高赞评价</div>
+                        ${up.comments.map(comment => `
+                            <div class="comment-item">
+                                <span class="comment-user">${comment.user}:</span>
+                                ${comment.content}
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+                
+                container.appendChild(card);
+            });
+        }
+        
+        // 渲染AI推荐历年百大UP主列表
+        function renderAIBestUpList(bestData, year) {
+            const container = document.getElementById('best-content').querySelector('.up-list');
+            container.innerHTML = '';
+            
+            const upList = bestData[year] || [];
+            
+            if (upList.length === 0) {
+                container.innerHTML = '<p style="text-align: center; padding: 40px; color: #999;">(´・ω・｀) 暂无数据</p>';
+                return;
+            }
+            
+            upList.forEach(up => {
+                const card = document.createElement('div');
+                card.className = 'up-card';
+                
+                card.innerHTML = `
+                    <div class="up-header">
+                        <div class="up-avatar">${up.name.substring(0,2)}</div>
+                        <div class="up-info">
+                            <div class="up-name">${up.name}</div>
+                            <div class="up-fans">${up.fans} 粉丝</div>
+                        </div>
+                    </div>
+                    <div class="up-description">${up.description}</div>
+                    <div class="up-works">
+                        <div class="works-title">代表作</div>
+                        ${up.works.map(work => `
+                            <div class="work-item">
+                                <span>${work.title}</span>
+                                <div class="work-item-actions">
+                                    <button class="action-btn ${work.liked ? 'liked' : ''}" data-type="like" data-work-id="${work.id}">
+                                        ${work.liked ? '❤️' : '👍'}
+                                    </button>
+                                    <button class="action-btn ${work.favorited ? 'favorited' : ''}" data-type="favorite" data-work-id="${work.id}" data-title="${work.title}">
+                                        ${work.favorited ? '★' : '☆'}
+                                    </button>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                    <div class="up-comments">
+                        <div class="comments-title">高赞评价</div>
+                        ${up.comments.map(comment => `
+                            <div class="comment-item">
+                                <span class="comment-user">${comment.user}:</span>
+                                ${comment.content}
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+                
+                container.appendChild(card);
+            });
+        }
+
+        // 切换标签页
+        function switchTab(tabType) {
+            try {
+                // 更新激活状态
+                document.querySelectorAll('.tab').forEach(tab => {
+                    tab.classList.remove('active');
+                    tab.setAttribute('aria-selected', 'false');
+                });
+                const activeTab = document.querySelector(`.tab[data-tab="${tabType}"]`);
+                if (activeTab) {
+                    activeTab.classList.add('active');
+                    activeTab.setAttribute('aria-selected', 'true');
+                }
+                
+                // 显示对应内容
+                document.querySelectorAll('.tab-content').forEach(content => {
+                    content.classList.remove('active');
+                    content.setAttribute('aria-hidden', 'true');
+                });
+                const activeContent = document.getElementById(`${tabType}-content`);
+                if (activeContent) {
+                    activeContent.classList.add('active');
+                    activeContent.setAttribute('aria-hidden', 'false');
+                }
+                
+                // 更新面包屑导航中的当前标签
+                let tabName = '';
+                switch(tabType) {
+                    case 'hot': tabName = '闪耀新星'; break;
+                    case 'stable': tabName = '品质常青'; break;
+                    case 'top': tabName = '人气顶流'; break;
+                    case 'best': tabName = '历年百大'; break;
+                }
+                updateCurrentTab(tabName);
+            } catch (error) {
+                handleError(error, '切换标签页');
+            }
+        }
+
+        // 保存用户数据到localStorage
+        function saveUserData() {
+            const userData = {
+                likedWorks: getLikedWorks(),
+                favoritedWorks: getFavoritedWorks(),
+                favoritedPosts: getFavoritedPosts()
+            };
+            
+            localStorage.setItem('userData', JSON.stringify(userData));
+        }
+        
+        // 从localStorage加载用户数据
+        function loadUserData() {
+            const userData = JSON.parse(localStorage.getItem('userData') || '{}');
+            
+            // 在实际应用中，这里会更新页面上的点赞和收藏状态
+            // 这里我们简单模拟一下
+            console.log('加载用户数据:', userData);
+        }
+        
+        // 获取点赞的作品
+        function getLikedWorks() {
+            // 在实际应用中，这里会收集页面上的点赞状态
+            return [];
+        }
+        
+        // 获取收藏的作品
+        function getFavoritedWorks() {
+            // 在实际应用中，这里会收集页面上的收藏状态
+            return [];
+        }
+        
+        // 获取收藏的帖子
+        function getFavoritedPosts() {
+            // 在实际应用中，这里会收集页面上的收藏状态
+            return [];
+        }
+
+        // 显示错误消息
+        function showErrorMessage(message) {
+            // 移除已存在的错误消息
+            const existingError = document.querySelector('.error-message');
+            if (existingError) {
+                existingError.remove();
+            }
+            
+            // 创建新的错误消息
+            const errorDiv = document.createElement('div');
+            errorDiv.className = 'error-message';
+            errorDiv.textContent = message;
+            errorDiv.setAttribute('role', 'alert');
+            errorDiv.setAttribute('aria-live', 'polite');
+            
+            // 插入到页面顶部
+            const main = document.querySelector('main');
+            if (main) {
+                main.insertBefore(errorDiv, main.firstChild);
+                
+                // 3秒后自动移除
+                setTimeout(() => {
+                    errorDiv.remove();
+                }, 3000);
+            }
+        }
+        
+        // 全局变量
+        let currentTutorialStep = 1;
+        let currentSharedPost = null;
+    </script>
+</body>
+</html>
